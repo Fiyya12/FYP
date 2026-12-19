@@ -50,7 +50,7 @@ export function Register() {
       <div className="auth-card card card-padded">
         <div className="auth-brand">
           <PackageSearch size={26} />
-          <span>ScanTrack</span>
+          <span>SALAM ARCHIVE</span>
         </div>
         <h1 className="auth-title">Create your account</h1>
 
