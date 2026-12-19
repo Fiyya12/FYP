@@ -61,7 +61,7 @@ export function Sidebar({ open, onNavigate }: SidebarProps) {
     <aside className={`sidebar ${open ? "open" : ""}`}>
       <div className="sidebar-brand">
         <PackageSearch size={22} />
-        ScanTrack
+        SALAM ARCHIVE
       </div>
 
       <nav className="sidebar-nav">
