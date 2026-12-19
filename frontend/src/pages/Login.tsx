@@ -52,7 +52,11 @@ export function Login() {
       <div className="auth-card card card-padded">
         <div className="auth-brand">
           <PackageSearch size={26} />
+<<<<<<< HEAD
           <span>SALAM ARCHIVE</span>
+=======
+          <span>ScanTrack</span>
+>>>>>>> c828bceb7b39d7c98b0cb17995c86b2f21b3091f
         </div>
         <h1 className="auth-title">Sign in to your account</h1>
 
