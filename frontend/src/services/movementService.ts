@@ -2,7 +2,7 @@ import { apiClient } from "./api";
 import type { Movement, Staff } from "../types/movement";
 
 export async function getMovements(staffId?: string): Promise<Movement[]> {
-  where: staffId ? { staffId } : undefined,
+  //where: staffId ? { staffId } : undefined,
   const res = await apiClient.get("/movements");
   return res.data.data;
 }
