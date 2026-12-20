@@ -7,6 +7,8 @@ import scanRoutes from "./routes/scan.routes";
 import authRoutes from "./routes/auth.routes";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler";
 import auditRoutes from "./routes/audit.routes";
+import movementRoutes from "./routes/movement.routes";
+import attendanceRoutes from "./routes/attendance.routes";
 
 dotenv.config();
 
@@ -29,6 +31,8 @@ app.use("/api/locations", locationRoutes);
 app.use("/api/scans", scanRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/audits", auditRoutes);
+app.use("/api/movements", movementRoutes);
+app.use("/api/attendance", attendanceRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

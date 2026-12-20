@@ -19,6 +19,7 @@ enum Role {
   VIEWER
 }
 
+
 enum AssetStatus {
   AVAILABLE
   ASSIGNED
@@ -56,6 +57,8 @@ model User {
   assignedAssets Asset[]       @relation("AssetAssignedTo")
   scanRecords    ScanRecord[]  @relation("ScanPerformedBy")
   auditLogs      AuditLog[]    @relation("AuditPerformedBy")
+  recordMovements RecordMovement[]
+  attendance      StaffAttendance[]
 
   @@index([role])
 }
@@ -71,6 +74,8 @@ model Location {
 
   assets       Asset[]
   scanRecords  ScanRecord[] @relation("ScanLocation")
+  movementsFrom RecordMovement[] @relation("MovementFromLocation")
+  movementsTo   RecordMovement[] @relation("MovementToLocation")
 
   @@index([building, room])
 }
@@ -94,6 +99,8 @@ model Asset {
 
   scanRecords ScanRecord[]
   auditLogs   AuditLog[]
+
+  movements RecordMovement[]
 
   @@index([status])
   @@index([locationId])
@@ -132,4 +139,91 @@ model AuditLog {
   @@index([assetId])
   @@index([userId])
   @@index([action])
+}
+enum MovementStatus {
+  ASSIGNED
+  IN_TRANSIT
+  COMPLETED
+  CANCELLED
+}
+
+model RecordMovement {
+  id             String         @id @default(cuid())
+  assetId        String
+  staffId        String
+  fromLocationId String?
+  toLocationId   String
+  remarks        String?
+  status         MovementStatus @default(ASSIGNED)
+
+  assignedAt  DateTime  @default(now())
+  collectedAt DateTime?
+  completedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  asset Asset @relation(
+    fields: [assetId],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  staff User @relation(
+    fields: [staffId],
+    references: [id],
+    onDelete: Restrict
+  )
+
+  fromLocation Location? @relation(
+    "MovementFromLocation",
+    fields: [fromLocationId],
+    references: [id],
+    onDelete: SetNull
+  )
+
+  toLocation Location @relation(
+    "MovementToLocation",
+    fields: [toLocationId],
+    references: [id],
+    onDelete: Restrict
+  )
+
+  @@index([assetId])
+  @@index([staffId, status])
+  @@index([status])
+}
+
+model StaffAttendance {
+  id       String   @id @default(cuid())
+  staffId  String
+  clockIn  DateTime @default(now())
+  clockOut DateTime?
+  workDate DateTime @default(now())
+
+  staff User @relation(
+    fields: [staffId],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  @@index([staffId, clockIn])
+  @@index([workDate])
+}
+
+model StaffAttendance {
+  id       String   @id @default(cuid())
+  staffId  String
+  clockIn  DateTime @default(now())
+  clockOut DateTime?
+  workDate DateTime @default(now())
+
+  staff User @relation(
+    fields: [staffId],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  @@index([staffId, clockIn])
+  @@index([workDate])
 }

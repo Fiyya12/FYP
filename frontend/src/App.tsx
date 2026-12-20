@@ -12,6 +12,9 @@ import { AssetDetails } from "./pages/AssetDetails";
 import { Locations } from "./pages/Locations";
 import { Scanner } from "./pages/Scanner";
 import { ScanHistory } from "./pages/ScanHistory";
+import { RecordMovements } from "./pages/RecordMovements";
+import { StaffAttendance } from "./pages/StaffAttendance";
+import { AttendanceHistory } from "./pages/AttendanceHistory";
 
 function App() {
   return (
@@ -48,6 +51,9 @@ function App() {
               <Route path="/locations" element={<Locations />} />
               <Route path="/scanner" element={<Scanner />} />
               <Route path="/scans" element={<ScanHistory />} />
+              <Route path="/movements" element={<RecordMovements />} />
+              <Route path="/attendance" element={<StaffAttendance />} />
+              <Route path="/attendance-history" element={<AttendanceHistory />} />
             </Route>
           </Routes>
         </AuthProvider>
