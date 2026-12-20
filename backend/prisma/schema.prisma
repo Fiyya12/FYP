@@ -183,12 +183,8 @@ model StaffAttendance {
   clockOut DateTime?
   workDate DateTime @default(now())
 
-  staff User @relation(
-    fields: [staffId],
-    references: [id],
-    onDelete: Cascade
-  )
-
+ staff User @relation(fields: [staffId], references: [id], onDelete: Cascade)
+ 
   @@index([staffId, clockIn])
   @@index([workDate])
 }
