@@ -163,31 +163,13 @@ model RecordMovement {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  asset Asset @relation(
-    fields: [assetId],
-    references: [id],
-    onDelete: Cascade
-  )
+ asset Asset @relation(fields: [assetId], references: [id], onDelete: Cascade)
 
-  staff User @relation(
-    fields: [staffId],
-    references: [id],
-    onDelete: Restrict
-  )
+ staff User @relation(fields: [staffId], references: [id], onDelete: Restrict)
 
-  fromLocation Location? @relation(
-    "MovementFromLocation",
-    fields: [fromLocationId],
-    references: [id],
-    onDelete: SetNull
-  )
+ fromLocation Location? @relation("MovementFromLocation", fields: [fromLocationId], references: [id], onDelete: SetNull)
 
-  toLocation Location @relation(
-    "MovementToLocation",
-    fields: [toLocationId],
-    references: [id],
-    onDelete: Restrict
-  )
+ toLocation Location @relation("MovementToLocation", fields: [toLocationId], references: [id], onDelete: Restrict)
 
   @@index([assetId])
   @@index([staffId, status])
@@ -218,12 +200,5 @@ model StaffAttendance {
   clockOut DateTime?
   workDate DateTime @default(now())
 
-  staff User @relation(
-    fields: [staffId],
-    references: [id],
-    onDelete: Cascade
-  )
-
-  @@index([staffId, clockIn])
-  @@index([workDate])
+ staff User @relation(fields: [staffId], references: [id], onDelete: Cascade)
 }

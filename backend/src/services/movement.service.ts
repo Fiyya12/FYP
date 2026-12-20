@@ -16,14 +16,19 @@ const includeMovement = {
   toLocation: true
 };
 
-export async function getMovements() {
+export async function getMovements(staffId?: string) {
   return prisma.recordMovement.findMany({
-    include: includeMovement,
+    where: staffId ? { staffId } : undefined,
+    include: {
+      asset: true,
+      staff: true,
+      fromLocation: true,
+      toLocation: true,
+    },
     orderBy: {
-      createdAt: "desc"
-    }
+      createdAt: "desc",
+    },
   });
-}
 
 export async function getStaff() {
   return prisma.user.findMany({
