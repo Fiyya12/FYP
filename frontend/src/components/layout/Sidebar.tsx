@@ -1,3 +1,4 @@
+
 import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -8,6 +9,9 @@ import {
   Settings,
   PackageSearch,
   ShieldCheck,
+  ArrowLeftRight,
+  ClipboardCheck,
+  CalendarDays,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
@@ -42,6 +46,21 @@ const navItems = [
     to: "/scans",
     label: "Scan History",
     icon: History,
+  },
+  {
+    to: "/movements",
+    label: "Record Movements",
+    icon: ArrowLeftRight,
+  },
+  {
+    to: "/attendance",
+    label: "Staff Attendance",
+    icon: ClipboardCheck,
+  },
+  {
+    to: "/attendance-history",
+    label: "Attendance History",
+    icon: CalendarDays,
   },
 ];
 
@@ -112,23 +131,12 @@ export function Sidebar({ open, onNavigate }: SidebarProps) {
               }}
             >
               <ShieldCheck size={16} />
-
-              <span
-                style={{
-                  fontSize: 12,
-                  fontWeight: 700,
-                }}
-              >
+              <span style={{ fontSize: 12, fontWeight: 700 }}>
                 Access Level
               </span>
             </div>
 
-            <div
-              style={{
-                fontSize: 13,
-                fontWeight: 600,
-              }}
-            >
+            <div style={{ fontSize: 13, fontWeight: 600 }}>
               {formatRole(user.role)}
             </div>
 

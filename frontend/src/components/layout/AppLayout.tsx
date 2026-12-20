@@ -9,6 +9,9 @@ const TITLES: Record<string, string> = {
   "/locations": "Locations",
   "/scanner": "Scan Asset",
   "/scans": "Scan History",
+  "/movements": "Record Movements",
+  "/attendance": "Staff Attendance",
+  "/attendance-history": "Attendance History",
 };
 
 function resolveTitle(pathname: string): string {
