@@ -29,7 +29,7 @@ export async function getMovements(staffId?: string) {
       createdAt: "desc",
     },
   });
-
+}
 export async function getStaff() {
   return prisma.user.findMany({
     select: {
