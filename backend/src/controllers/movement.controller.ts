@@ -30,7 +30,7 @@ export const getMovements = asyncHandler(
       req.user!.role === "ADMIN" ||
       req.user!.role === "ASSET_MANAGER";
 
-    const movements = await getMovements(
+    const movements = await service.getMovements(
       isManager ? undefined : req.user!.userId
     );
 

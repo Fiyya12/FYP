@@ -193,12 +193,4 @@ model StaffAttendance {
   @@index([workDate])
 }
 
-model StaffAttendance {
-  id       String   @id @default(cuid())
-  staffId  String
-  clockIn  DateTime @default(now())
-  clockOut DateTime?
-  workDate DateTime @default(now())
 
- staff User @relation(fields: [staffId], references: [id], onDelete: Cascade)
-}
